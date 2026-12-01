@@ -46,18 +46,14 @@ const validationSchema = Yup.object({
     .required("Full name is required")
     .min(3, "Name must be at least 3 characters")
     .max(50, "Name must be less than 50 characters"),
-  email: Yup.string()
-    .required("Email is required")
-    .email("Invalid email address"),
+  email: Yup.string().optional().email("Invalid email address"),
   phone: Yup.string()
     .required("Phone number is required")
     .matches(/^[0-9]{10}$/, "Phone number must be 10 digits"),
-  subject: Yup.string()
-    .required("Subject is required")
-    .min(5, "Subject must be at least 5 characters"),
+  subject: Yup.string().optional(),
   message: Yup.string()
     .required("Message is required")
-    .min(10, "Message must be at least 10 characters")
+    .min(5, "Message is too short")
     .max(1000, "Message must be less than 1000 characters"),
 });
 
@@ -207,15 +203,12 @@ const ContactPage = () => {
 
       // Simulate API call - Replace with your actual form submission endpoint
       try {
-        // Example: Send to your API route
-        // const response = await fetch('/api/contact', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify(values),
-        // });
-
-        // Simulate network request
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+        //Example: Send to your API route
+        await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        });
 
         setSnackbar({
           open: true,
@@ -381,7 +374,6 @@ const ContactPage = () => {
                           helperText={
                             formik.touched.email && formik.errors.email
                           }
-                          required
                         />
                       </Grid>
 
@@ -403,7 +395,7 @@ const ContactPage = () => {
                         />
                       </Grid>
 
-                      <Grid size={{ xs: 12, sm: 6 }}>
+                      <Grid size={12}>
                         <TextField
                           fullWidth
                           label="Subject"
@@ -418,7 +410,6 @@ const ContactPage = () => {
                           helperText={
                             formik.touched.subject && formik.errors.subject
                           }
-                          required
                         />
                       </Grid>
 

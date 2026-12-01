@@ -43,8 +43,10 @@ import {
   fadeInUp,
   zoomIn,
 } from "../../utils/animations";
-import { services } from "@/constants/common-constants";
+import { contactInfo, services } from "@/constants/common-constants";
 import CTASection from "@/components/cta-section";
+import { HomeServicesCard } from "./home-services-card";
+import { HomeRentSolutionsCard } from "./home-rent-solutions-card";
 
 // Why choose us data
 const whyChooseUs = [
@@ -74,7 +76,7 @@ const testimonials = [
     name: "Rajesh Perera",
     location: "Colombo",
     rating: 5,
-    text: "Excellent service! They installed my AC within 2 hours of booking. Very professional team.",
+    text: "Excellent service! They installed my AC within 24 hours of booking. Very professional team.",
     image: "/images/testimonials/user1.jpg",
   },
   {
@@ -195,7 +197,10 @@ const HomePage = () => {
           }}
         />
 
-        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 2 }}>
+        <Container
+          maxWidth="lg"
+          sx={{ position: "relative", zIndex: 2, mt: "10px" }}
+        >
           <Grid container spacing={4} sx={{ alignItems: "center" }}>
             <Grid size={{ xs: 12, md: 6 }}>
               <Box
@@ -203,6 +208,7 @@ const HomePage = () => {
                 variants={fadeInLeft}
                 initial="hidden"
                 animate="visible"
+                viewport={{ once: true }}
               >
                 <Chip
                   label="Your Comfort, Our Priority"
@@ -250,7 +256,7 @@ const HomePage = () => {
                     variant="contained"
                     size="large"
                     startIcon={<Phone />}
-                    href="tel:+94771234567"
+                    href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
                     sx={{
                       bgcolor: "#1976D2",
                       px: 4,
@@ -264,7 +270,9 @@ const HomePage = () => {
                     variant="outlined"
                     size="large"
                     startIcon={<WhatsApp />}
-                    href="https://wa.me/94771234567"
+                    href="https://wa.me/94773878080"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     sx={{
                       borderColor: "#25D366",
                       color: "#25D366",
@@ -421,69 +429,11 @@ const HomePage = () => {
 
         <Grid container spacing={3}>
           {services.map((service, index) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={service.id}>
-              <Box
-                component={motion.div}
-                variants={fadeInUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -8 }}
-                sx={{ height: "100%" }}
-              >
-                <Card
-                  sx={{
-                    height: "100%",
-                    width: "100%",
-                    cursor: "pointer",
-                    display: "flex",
-                    flexDirection: "column",
-                    transition: "all 0.3s ease",
-                    "&:hover": {
-                      boxShadow: 6,
-                    },
-                  }}
-                >
-                  <CardContent sx={{ p: 3, textAlign: "center" }}>
-                    <Box
-                      sx={{
-                        width: 70,
-                        height: 70,
-                        borderRadius: "50%",
-                        bgcolor: `${service.color}15`,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        mx: "auto",
-                        mb: 2,
-                        color: service.color,
-                      }}
-                    >
-                      {service.icon}
-                    </Box>
-                    <Typography variant="h5" gutterBottom fontWeight={600}>
-                      {service.title}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ mb: 2 }}
-                    >
-                      {service.description}
-                    </Typography>
-                    <Button
-                      component={Link}
-                      href={service.href}
-                      endIcon={<ArrowForward />}
-                      sx={{ color: service.color }}
-                    >
-                      Learn More
-                    </Button>
-                  </CardContent>
-                </Card>
-              </Box>
-            </Grid>
+            <HomeServicesCard
+              service={service}
+              key={service.id}
+              index={index}
+            />
           ))}
         </Grid>
       </Container>
@@ -631,76 +581,7 @@ const HomePage = () => {
 
         <Grid container spacing={3}>
           {rentalOptions.map((option, index) => (
-            <Grid size={{ xs: 12, md: 4 }} key={option.type}>
-              <Box
-                component={motion.div}
-                variants={zoomIn}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -8 }}
-              >
-                <Card
-                  sx={{
-                    height: "100%",
-                    textAlign: "center",
-                    position: "relative",
-                  }}
-                >
-                  {index === 1 && (
-                    <Chip
-                      label="Most Popular"
-                      color="warning"
-                      size="small"
-                      sx={{
-                        position: "absolute",
-                        top: 16,
-                        right: 16,
-                      }}
-                    />
-                  )}
-                  <CardContent sx={{ p: 3 }}>
-                    <Avatar
-                      sx={{
-                        width: 80,
-                        height: 80,
-                        bgcolor: `${option.color}15`,
-                        color: option.color,
-                        mx: "auto",
-                        mb: 2,
-                      }}
-                    >
-                      {option.icon}
-                    </Avatar>
-                    <Typography variant="h5" gutterBottom fontWeight={600}>
-                      {option.type}
-                    </Typography>
-                    <Stack spacing={1} sx={{ mb: 3 }}>
-                      {option.features.map((feature) => (
-                        <Box
-                          key={feature}
-                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                        >
-                          <CheckCircle
-                            sx={{ fontSize: 16, color: "#10B981" }}
-                          />
-                          <Typography variant="body2">{feature}</Typography>
-                        </Box>
-                      ))}
-                    </Stack>
-                    <Button
-                      variant="outlined"
-                      href="/rental"
-                      fullWidth
-                      sx={{ borderRadius: 40 }}
-                    >
-                      Rent Now
-                    </Button>
-                  </CardContent>
-                </Card>
-              </Box>
-            </Grid>
+            <HomeRentSolutionsCard option={option} index={index} key={index} />
           ))}
         </Grid>
       </Container>

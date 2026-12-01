@@ -29,6 +29,7 @@ import {
   Stepper,
   Step,
   StepLabel,
+  FormHelperText,
 } from "@mui/material";
 import {
   Home,
@@ -46,6 +47,8 @@ import {
 } from "@mui/icons-material";
 
 import { contactInfo } from "@/constants/common-constants";
+import { DatePicker } from "@mui/x-date-pickers";
+import { fDate } from "@/utils/format-time";
 
 // Service options
 const serviceTypes = [
@@ -99,9 +102,7 @@ const validationSchema = Yup.object({
     .required("Full name is required")
     .min(3, "Name must be at least 3 characters")
     .max(50, "Name must be less than 50 characters"),
-  email: Yup.string()
-    .required("Email is required")
-    .email("Invalid email address"),
+  email: Yup.string().optional().email("Invalid email address"),
   phone: Yup.string()
     .required("Phone number is required")
     .matches(/^[0-9]{10}$/, "Phone number must be 10 digits"),
@@ -113,11 +114,17 @@ const validationSchema = Yup.object({
   }),
   acBrand: Yup.string(),
   location: Yup.string().required("Please select your location"),
-  preferredDate: Yup.string().required("Please select preferred date"),
+  preferredDate: Yup.date()
+    .required("Preffered date required")
+    .min(
+      new Date(new Date().setHours(0, 0, 0, 0)),
+      "Preffered date cannot be in past.",
+    )
+    .typeError("Invalid date format"),
   preferredTime: Yup.string(),
   description: Yup.string()
-    .required("Please describe your requirement")
-    .min(10, "Please provide at least 10 characters")
+    .optional()
+    .min(5, "Please provide at least 10 characters")
     .max(500, "Description must be less than 500 characters"),
   budget: Yup.string(),
   heardFrom: Yup.string(),
@@ -172,7 +179,7 @@ const QuotePage = () => {
       acType: "",
       acBrand: "",
       location: "",
-      preferredDate: "",
+      preferredDate: new Date(),
       preferredTime: "",
       description: "",
       budget: "",
@@ -184,13 +191,11 @@ const QuotePage = () => {
 
       try {
         // Simulate API call - Replace with your actual endpoint
-        // const response = await fetch('/api/quote', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify(values),
-        // });
-
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await fetch("/api/quote", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        });
 
         setSnackbar({
           open: true,
@@ -223,11 +228,7 @@ const QuotePage = () => {
       const touched = formik.touched;
 
       // Check required fields for step 1
-      if (
-        !formik.values.serviceType ||
-        !formik.values.location ||
-        !formik.values.description
-      ) {
+      if (!formik.values.serviceType || !formik.values.location) {
         setSnackbar({
           open: true,
           message: "Please fill all required fields before proceeding",
@@ -238,11 +239,7 @@ const QuotePage = () => {
     }
 
     if (activeStep === 1) {
-      if (
-        !formik.values.fullName ||
-        !formik.values.email ||
-        !formik.values.phone
-      ) {
+      if (!formik.values.fullName || !formik.values.phone) {
         setSnackbar({
           open: true,
           message: "Please fill all contact details before proceeding",
@@ -354,23 +351,24 @@ const QuotePage = () => {
               </Select>
             </FormControl>
 
-            <TextField
-              fullWidth
-              type="date"
-              name="preferredDate"
-              label="Preferred Date"
-              value={formik.values.preferredDate}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.preferredDate &&
-                Boolean(formik.errors.preferredDate)
-              }
-              helperText={
-                formik.touched.preferredDate && formik.errors.preferredDate
-              }
-              required
-            />
+            <FormControl required fullWidth>
+              <DatePicker
+                minDate={new Date()}
+                slotProps={{
+                  textField: {
+                    required: true,
+                  },
+                }}
+                label="Preffered Date"
+                value={formik.values.preferredDate}
+                onChange={(date) =>
+                  formik.setFieldValue("preferredDate", date, true)
+                }
+              />
+              <FormHelperText>
+                {formik.touched.preferredDate && formik.errors.preferredDate}
+              </FormHelperText>
+            </FormControl>
 
             <FormControl fullWidth>
               <InputLabel>Preferred Time (Optional)</InputLabel>
@@ -404,10 +402,9 @@ const QuotePage = () => {
               helperText={
                 formik.touched.description && formik.errors.description
               }
-              required
             />
 
-            <FormControl fullWidth>
+            {/* <FormControl fullWidth>
               <InputLabel>Budget Range (Optional)</InputLabel>
               <Select
                 name="budget"
@@ -421,7 +418,7 @@ const QuotePage = () => {
                   </MenuItem>
                 ))}
               </Select>
-            </FormControl>
+            </FormControl> */}
           </Stack>
         );
 
@@ -450,7 +447,6 @@ const QuotePage = () => {
               onBlur={formik.handleBlur}
               error={formik.touched.email && Boolean(formik.errors.email)}
               helperText={formik.touched.email && formik.errors.email}
-              required
             />
 
             <TextField
@@ -543,7 +539,7 @@ const QuotePage = () => {
                       Preferred Date
                     </Typography>
                     <Typography variant="body2" fontWeight={500}>
-                      {formik.values.preferredDate}
+                      {fDate(formik.values.preferredDate)}
                     </Typography>
                   </Grid>
                 )}

@@ -352,12 +352,12 @@ export const services = [
 ];
 
 export const contactInfo = {
-  phone: "+94 77 123 4567",
-  phoneDisplay: "077 123 4567",
-  email: "info@accoolcare.com",
-  whatsapp: "+94 77 123 4567",
-  address: "Colombo 05, Sri Lanka",
-  hours: "Mon-Sat: 8:00 AM - 8:00 PM",
+  phone: "+94 77 387 8080",
+  phoneDisplay: "+94 77 710 2528",
+  email: "erengineersere@gmail.com",
+  whatsapp: "+94 77 387 8080",
+  address: "Koralawella, Moratuwa, Sri Lanka",
+  hours: "Mon-Sat: 8:00 AM - 6:00 PM",
   emergency: "24/7 Emergency Service Available",
 };
 
