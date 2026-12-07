@@ -9,8 +9,8 @@ export const business = {
   phone: "+94773878080",
   phoneDisplay: "+94 77 387 8080",
 
-  secondaryPhone: "+94777102528",
-  secondaryPhoneDisplay: "+94 77 710 2528",
+  secondaryPhone: "+94729729723",
+  secondaryPhoneDisplay: "+94 72 972 9723",
 
   whatsapp: "94773878080",
 
